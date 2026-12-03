@@ -47,7 +47,6 @@ const teamCollection = defineCollection({
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     email: z.string().email().optional().or(z.literal('')),
-    linkedin: z.union([z.string().url(), z.literal('')]).optional(),
     order: z.number().default(0),
   }),
 });
@@ -59,7 +58,7 @@ const documentsCollection = defineCollection({
     title: z.string(),
     description: z.string(),
     documentDate: z.date(),
-    category: z.enum(['Meeting Minutes', 'Governance Documents']),
+    category: z.enum(['Meeting Minutes', 'Governance Documents', 'Newsletter']),
     documentFile: z.string(), // Path to PDF file
     fileSize: z.string().optional(), // e.g., "2.3 MB"
     featured: z.boolean().default(false),
@@ -141,6 +140,16 @@ const settingsCollection = defineCollection({
 
     // Events page
     googleCalendarEmbedUrl: z.string().optional(),
+
+    // Social media links (blank hides the link)
+    socialFacebook: z.union([z.string().url(), z.literal('')]).optional(),
+    socialTwitter: z.union([z.string().url(), z.literal('')]).optional(),
+    socialInstagram: z.union([z.string().url(), z.literal('')]).optional(),
+
+    // Donate page support-level amounts (text so values like "$250+" work)
+    donateFamilyAmount: z.string().default('$30'),
+    donateBusinessAmount: z.string().default('$100'),
+    donateChampionAmount: z.string().default('$250+'),
 
     // Board categories (for the team member dropdown)
     boardCategories: z.union([

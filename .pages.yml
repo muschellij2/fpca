@@ -186,11 +186,14 @@ content:
         max: 50
       - name: boardCategory
         label: Board Category
-        type: string
+        type: select
         required: true
-        hint: 'Which board group this person belongs to. MUST match one of the categories defined in Site Settings → Board Member Categories. Common values: Executive Board, At-Large, Committee Chair'
-        min: 2
-        max: 50
+        hint: 'Which section of the About page this person appears in.'
+        options:
+          values:
+            - Executive Board
+            - At-Large
+            - Committee Chair
       - name: bio
         label: Short Bio
         type: text
@@ -213,15 +216,8 @@ content:
         type: string
         required: false
         hint: 'Email address (e.g., name@example.com). Leave blank if not public.'
-        pattern: '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+        pattern: '^$|^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
         placeholder: 'name@example.com'
-      - name: linkedin
-        label: LinkedIn Profile
-        type: string
-        required: false
-        hint: 'Full URL only (e.g., https://www.linkedin.com/in/username). Leave blank if none.'
-        pattern: '^https?://.*'
-        placeholder: 'https://www.linkedin.com/in/username'
       - name: order
         label: Display Order
         type: number
@@ -267,6 +263,7 @@ content:
           values:
             - Meeting Minutes
             - Governance Documents
+            - Newsletter
       - name: documentFile
         label: PDF Link (Google Drive or Dropbox)
         type: string
@@ -650,17 +647,62 @@ content:
         max: 2000
         placeholder: '<iframe src="https://calendar.google.com/calendar/embed?src=..." style="border: 0" width="800" height="600" frameborder="0" scrolling="no"></iframe>'
 
-      # TEAM MEMBER SETTINGS — Used on: Team Members dropdown
+      # ============================================
+      # SOCIAL MEDIA LINKS (/contact and /newsletter)
       # ============================================
 
-      - name: boardCategories
-        label: '👥 Board Member Categories — Used in: Team Members form'
-        type: list
+      - name: socialFacebook
+        label: '🔗 Facebook Link — Used on: /contact, /newsletter'
+        type: string
+        required: false
+        hint: 'Full URL of the FPCA Facebook page (must start with https://). Leave blank to hide this link on the website.'
+        pattern: '^$|^https?://.*'
+        placeholder: 'https://www.facebook.com/your-page'
+
+      - name: socialTwitter
+        label: '🔗 Twitter / X Link — Used on: /contact, /newsletter'
+        type: string
+        required: false
+        hint: 'Full URL of the FPCA Twitter / X page (must start with https://). Leave blank to hide this link on the website.'
+        pattern: '^$|^https?://.*'
+        placeholder: 'https://x.com/your-account'
+
+      - name: socialInstagram
+        label: '🔗 Instagram Link — Used on: /contact, /newsletter'
+        type: string
+        required: false
+        hint: 'Full URL of the FPCA Instagram page (must start with https://). Leave blank to hide this link on the website.'
+        pattern: '^$|^https?://.*'
+        placeholder: 'https://www.instagram.com/your-account'
+
+      # ============================================
+      # DONATE PAGE SETTINGS (/donate)
+      # ============================================
+      # The "Annual Membership" amount on /donate comes from the Membership Price above.
+
+      - name: donateFamilyAmount
+        label: '🎁 Family Membership Amount — Used on: /donate'
+        type: string
         required: true
-        hint: 'List of board categories available in the "Board Category" dropdown when adding/editing team members. Each category on a new line. These categories also control how team members are grouped on the About page.'
-        field:
-          type: string
-          placeholder: 'e.g., Executive Board, At-Large, Committee Chair'
+        hint: 'Amount shown on the "Family Membership" card on the Donate page. Include the dollar sign (e.g., "$30").'
+        max: 20
+        placeholder: '$30'
+
+      - name: donateBusinessAmount
+        label: '🎁 Business Supporter Amount — Used on: /donate'
+        type: string
+        required: true
+        hint: 'Amount shown on the "Business Supporter" card on the Donate page. Include the dollar sign (e.g., "$100").'
+        max: 20
+        placeholder: '$100'
+
+      - name: donateChampionAmount
+        label: '🎁 Community Champion Amount — Used on: /donate'
+        type: string
+        required: true
+        hint: 'Amount shown on the "Community Champion" card on the Donate page. Include the dollar sign; a plus sign is fine (e.g., "$250+").'
+        max: 20
+        placeholder: '$250+'
 
       # ============================================
       # ADMIN NOTES (Not displayed on website)
