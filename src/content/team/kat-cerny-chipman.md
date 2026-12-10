@@ -5,5 +5,6 @@ bio: Kat Cerny-Chipman chairs the Beautification Committee for the Fells Prospec
 boardCategory: Committee Chair
 image: /images/FPCA-logo.avif
 imageAlt: Kat Cerny-Chipman, Beautification Committee Chair
+committee: beautification
 order: 1
 ---

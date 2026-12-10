@@ -1,8 +1,8 @@
 ---
-name: Community Services - 1st District
-phone: 410-545-6512
+name: Community Action Partnership (CAP) Centers
+phone: 410-396-5555
 category: Community Services
-description: "Energy, health, education, jobs, housing"
+description: "Energy/utility bill help, health, education, jobs, housing. Nearest: Southeast CAP Center, 3411 Bank St."
 featured: false
 order: 1
 ---

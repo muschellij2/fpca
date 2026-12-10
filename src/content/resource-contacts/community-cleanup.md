@@ -1,8 +1,8 @@
 ---
 name: Community Cleanup
-phone: 410-396-4511
+phone: "311"
 category: Sanitation
-description: ""
+description: "Register a cleanup or request a dumpster through 311"
 featured: false
 order: 1
 ---

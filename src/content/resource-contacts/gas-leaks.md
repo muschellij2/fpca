@@ -1,8 +1,8 @@
 ---
-name: Gas Leaks
-phone: 410-685-0123
+name: Gas Leaks (BGE)
+phone: 1-877-778-7798
 category: Emergency
-description: ""
+description: "If you smell gas, leave the area first, then call"
 featured: false
 order: 2
 ---

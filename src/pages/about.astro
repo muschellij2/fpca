@@ -7,7 +7,15 @@ const settings = await getEntry('settings', 'settings');
 if (!settings) {
   throw new Error('Settings not found');
 }
-const { missionStatement } = settings.data;
+const { missionStatement, contactEmail } = settings.data;
+
+// Committee slugs that have a section on /committees (for chair role links)
+const committeeSlugs = new Set((await getCollection('committees')).map(c => c.slug));
+// Accept either a bare slug or a CMS path like "src/content/committees/safety.md"
+const committeeSlug = (value?: string) => {
+  const slug = value?.split('/').pop()?.replace(/\.mdx?$/, '');
+  return slug && committeeSlugs.has(slug) ? slug : undefined;
+};
 
 // Fetch all team members
 const allTeamMembers = await getCollection('team');
@@ -128,9 +136,9 @@ const committeeChairs = allTeamMembers
       <!-- Board Members At-Large -->
       <div class="mb-16">
         <h3 class="text-3xl md:text-4xl font-bold mb-10 text-center" style="font-family: Georgia, serif; color: #C1503D;">Board Members At-Large</h3>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
+        <div class="flex flex-wrap justify-center gap-8">
           {boardMembersAtLarge.map(member => (
-            <div class="rounded-2xl shadow-xl overflow-hidden text-center transition-transform hover:scale-105" style="background: linear-gradient(to bottom right, #F5F1E8, #EFE9DC);">
+            <div class="w-full sm:w-[calc(50%-1rem)] lg:w-[calc(25%-1.5rem)] rounded-2xl shadow-xl overflow-hidden text-center transition-transform hover:scale-105" style="background: linear-gradient(to bottom right, #F5F1E8, #EFE9DC);">
               <div class="aspect-square overflow-hidden" style="background-color: #EFE9DC; border-bottom: 4px solid #C1503D;">
                 {member.data.image ? (
                   <img
@@ -159,7 +167,7 @@ const committeeChairs = allTeamMembers
         <h3 class="text-3xl md:text-4xl font-bold mb-10 text-center" style="font-family: Georgia, serif; color: #C1503D;">Committee Chairs</h3>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {committeeChairs.map(chair => (
-            <div class="rounded-2xl shadow-xl overflow-hidden text-center transition-transform hover:scale-105" style="background: linear-gradient(to bottom right, #F5F1E8, #EFE9DC);">
+            <div class="flex flex-col rounded-2xl shadow-xl overflow-hidden text-center transition-transform hover:scale-105" style="background: linear-gradient(to bottom right, #F5F1E8, #EFE9DC);">
               <div class="aspect-square overflow-hidden" style="background-color: #EFE9DC; border-bottom: 4px solid #C1503D;">
                 {chair.data.image ? (
                   <img
@@ -175,9 +183,40 @@ const committeeChairs = allTeamMembers
                   </div>
                 )}
               </div>
-              <div class="p-6">
+              <div class="p-6 flex flex-col items-center flex-1">
                 <h4 class="text-xl font-bold mb-2" style="font-family: Georgia, serif; color: #3D3D3D;">{chair.data.name}</h4>
-                <p class="font-semibold" style="color: #C1503D;">{chair.data.role}</p>
+                {(() => {
+                  const slug = committeeSlug(chair.data.committee);
+                  return slug ? (
+                    <a href={`/committees#${slug}`} class="font-semibold underline decoration-2 underline-offset-4 hover:opacity-80" style="color: #C1503D;">
+                      {chair.data.role}
+                    </a>
+                  ) : (
+                    <p class="font-semibold" style="color: #C1503D;">{chair.data.role}</p>
+                  );
+                })()}
+                {chair.data.name !== 'Available' && (chair.data.email || contactEmail) && (
+                  <a
+                    href={`mailto:${chair.data.email || contactEmail}?subject=${encodeURIComponent(`${chair.data.role} Committee`)}`}
+                    class="mt-auto pt-4 inline-flex items-center gap-2 text-sm font-semibold"
+                    style="color: #1B365D;"
+                    aria-label={`Email about the ${chair.data.role} Committee`}
+                  >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    Email
+                  </a>
+                )}
+                {chair.data.name === 'Available' && chair.data.email && (
+                  <a
+                    href={`mailto:${chair.data.email}?subject=${encodeURIComponent(`Interested in ${chair.data.role} Committee Chair`)}`}
+                    class="mt-auto pt-4 inline-block text-sm font-semibold underline"
+                    style="color: #1B365D;"
+                  >
+                    Interested? Email the President
+                  </a>
+                )}
               </div>
             </div>
           ))}
@@ -204,7 +243,7 @@ const committeeChairs = allTeamMembers
           Become a Member
         </a>
         <a
-          href="/contact"
+          href="mailto:president@fellsprospectcommunity.org"
           class="inline-block px-8 py-4 font-semibold rounded-lg transition-all border-2 text-lg"
           style="border-color: #FAF8F4; color: #FAF8F4;"
           onmouseover="this.style.backgroundColor='rgba(250, 248, 244, 0.1)'"

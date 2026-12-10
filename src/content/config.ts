@@ -47,6 +47,7 @@ const teamCollection = defineCollection({
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     email: z.string().email().optional().or(z.literal('')),
+    committee: z.string().optional(), // Committee chairs: slug of the committee page section (e.g. "beautification")
     order: z.number().default(0),
   }),
 });
@@ -79,6 +80,8 @@ const committeesCollection = defineCollection({
     activities: z.array(z.object({
       title: z.string(),
       content: z.string(),
+      image: z.string().optional(),
+      imageAlt: z.string().optional(),
     })).optional().default([]),
   }),
 });

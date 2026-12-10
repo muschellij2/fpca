@@ -39,7 +39,7 @@ const committees = allCommittees.sort((a, b) => a.data.order - b.data.order);
     const imageBgColor = isEven ? '#1B365D' : '#C1503D';
 
     return (
-      <section class="py-16 md:py-20" style={`background: ${bgColor};`}>
+      <section id={committee.slug} class="py-16 md:py-20 scroll-mt-20" style={`background: ${bgColor};`}>
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <!-- Committee Header -->
           <div class="text-center mb-12">
@@ -116,6 +116,15 @@ const committees = allCommittees.sort((a, b) => a.data.order - b.data.order);
                         {activity.title}
                       </h4>
                       <div class="prose prose-invert prose-lg max-w-none leading-relaxed" set:html={activity.content} />
+                      {activity.image && (
+                        <img
+                          src={activity.image}
+                          alt={activity.imageAlt || activity.title}
+                          class="mt-6 w-full max-w-xs h-40 object-cover rounded-lg shadow-md"
+                          style="border: 3px solid #FAF8F4;"
+                          loading="lazy"
+                        />
+                      )}
                     </div>
                   );
                 })}

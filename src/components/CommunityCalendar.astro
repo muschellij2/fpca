@@ -1,0 +1,48 @@
+---
+const calendarId = 'c_aacfd30122b67a98a9df7407320740ef79595d2ad2a0a45aee1336d04aa75ec3@group.calendar.google.com';
+const embedUrl = `https://calendar.google.com/calendar/embed?src=${encodeURIComponent(calendarId)}&ctz=America%2FNew_York`;
+const subscribeUrl = `https://calendar.google.com/calendar/u/0?cid=${btoa(calendarId)}`;
+---
+
+<div class="rounded-2xl shadow-2xl overflow-hidden" style="background-color: #FAF8F4;">
+  <div class="calendar-responsive-wrapper">
+    <iframe
+      src={embedUrl}
+      title="Fells Prospect Community Calendar"
+      loading="lazy"
+      frameborder="0"
+      scrolling="no"
+    ></iframe>
+  </div>
+</div>
+
+<div class="mt-8 p-6 rounded-xl text-center" style="background-color: #FAF8F4; border-left: 4px solid #D4A574;">
+  <p class="text-sm" style="color: #3D3D3D;">
+    💡 <strong>Tip:</strong> Add this calendar to your own Google Calendar with the "+ Google Calendar" button in the bottom-right corner above, or
+    <a href={subscribeUrl} target="_blank" rel="noopener noreferrer" class="font-semibold underline" style="color: #C1503D;">subscribe here</a>.
+  </p>
+</div>
+
+<style>
+  .calendar-responsive-wrapper {
+    position: relative;
+    padding-bottom: 75%; /* 4:3 aspect ratio */
+    height: 0;
+    overflow: hidden;
+  }
+
+  .calendar-responsive-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (max-width: 768px) {
+    .calendar-responsive-wrapper {
+      padding-bottom: 120%;
+    }
+  }
+</style>

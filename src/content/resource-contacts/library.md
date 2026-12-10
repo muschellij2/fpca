@@ -1,6 +1,6 @@
 ---
-name: Enoch Pratt Library
-phone: 410-396-5403
+name: Enoch Pratt Free Library - Central Library
+phone: 410-396-5430
 category: Education
 description: ""
 featured: false

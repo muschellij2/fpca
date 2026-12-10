@@ -36,7 +36,13 @@ const suspiciousBehaviorContact = generalContacts.find(c => c.data.name === 'Rep
 const phoneSuspiciousBehavior = suspiciousBehaviorContact?.data.phone;
 
 // Helper to format phone for tel: link
-const formatPhoneLink = (phone: string) => phone.replace(/[^0-9]/g, '');
+// Converts letters to keypad digits so numbers like 1-866-7LOCKUP dial correctly
+const keypad: Record<string, string> = { abc: '2', def: '3', ghi: '4', jkl: '5', mno: '6', pqrs: '7', tuv: '8', wxyz: '9' };
+const formatPhoneLink = (phone: string) =>
+  phone
+    .toLowerCase()
+    .replace(/[a-z]/g, ch => Object.entries(keypad).find(([letters]) => letters.includes(ch))?.[1] ?? '')
+    .replace(/[^0-9]/g, '');
 ---
 
 <Layout

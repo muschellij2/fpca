@@ -1,8 +1,8 @@
 ---
-name: Lead Abatement
-phone: 410-396-4530
+name: Lead Hazard Reduction (Housing Dept.)
+phone: 443-984-1613
 category: Health
-description: ""
+description: "Help removing lead hazards from homes"
 featured: false
 order: 4
 ---

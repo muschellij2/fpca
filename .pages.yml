@@ -218,6 +218,16 @@ content:
         hint: 'Email address (e.g., name@example.com). Leave blank if not public.'
         pattern: '^$|^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
         placeholder: 'name@example.com'
+      - name: committee
+        label: Committee Page Link (Committee Chairs only)
+        type: reference
+        options:
+          collection: committees
+          search: name
+          value: '{path}'
+          label: '{name}'
+        required: false
+        hint: 'For Committee Chairs: pick the committee so the role on the About page links to that committee on the Committees page. Leave blank if the committee has no section there.'
       - name: order
         label: Display Order
         type: number
@@ -356,6 +366,16 @@ content:
               type: rich-text
               required: true
               hint: 'Describe what this activity involves. You can use formatting (bold, italics, lists, links) to make the content more engaging.'
+            - name: image
+              label: Card Photo (optional)
+              type: image
+              required: false
+              hint: 'Optional small photo shown at the bottom of the card.'
+            - name: imageAlt
+              label: Card Photo Description
+              type: string
+              required: false
+              hint: 'Briefly describe the photo for screen readers (e.g., "String lights over an outdoor cafe").'
 
 
   # Elected Officials

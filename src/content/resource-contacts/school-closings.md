@@ -1,8 +1,8 @@
 ---
-name: School Closings & Holidays
-phone: 410-396-8577
+name: City Schools Main Line
+phone: 443-984-2000
 category: Education
-description: ""
+description: "Closings and delays are posted at baltimorecityschools.org"
 featured: false
 order: 3
 ---

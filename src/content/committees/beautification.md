@@ -5,11 +5,11 @@ image: /images/Clean Up Crew from Cristo Rey.avif
 imageAlt: Students from Cristo Rey joined us for a community cleanup event
 imageCaption: Students from the local high school, Cristo Rey, joined us for a community cleanup event
 order: 1
-sectionHeading: Here are some ways you can get involved
+sectionHeading: Get Involved
 activities:
-  - title: '"Love Your Block" 2024'
-    content: <p>Grant application process opens in March.</p>
-  - title: 2024 Dumpster Days
+  - title: '"Love Your Block"'
+    content: <p>The <a href="https://www.baltimorecity.gov/ecb/love-your-block-grant-application" target="_blank" rel="noopener noreferrer">Love Your Block grant application</a> process opens in March.</p>
+  - title: Dumpster Days
     content: <p>Have been announced.</p>
   - title: Cafe Lighting
     content: <p>Enhancing our neighborhood ambiance with beautiful outdoor lighting.</p>

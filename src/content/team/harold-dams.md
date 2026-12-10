@@ -1,9 +1,9 @@
 ---
 name: Harold Dams
-role: Board Member At-Large
-bio: Harold Dams is a Board Member At-Large for the Fells Prospect Community Association.
-boardCategory: At-Large
+role: Vice President
+bio: Harold Dams serves as Vice President of the Fells Prospect Community Association.
+boardCategory: Executive Board
 image: /images/harold-dams.avif
-imageAlt: Harold Dams, Board Member At-Large
-order: 4
+imageAlt: Harold Dams, Vice President of FPCA
+order: 2
 ---
